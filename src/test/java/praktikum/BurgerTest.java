@@ -20,18 +20,38 @@ public class BurgerTest {
     }
 
     @Test
-    public void addIngredientAddsToList() {
+    public void addIngredientIncreasesListSize() {
         Burger burger = new Burger();
         Ingredient ingredient = mock(Ingredient.class);
 
         burger.addIngredient(ingredient);
 
         assertEquals(1, burger.ingredients.size());
+    }
+
+    @Test
+    public void addIngredientAddsExactIngredient() {
+        Burger burger = new Burger();
+        Ingredient ingredient = mock(Ingredient.class);
+
+        burger.addIngredient(ingredient);
+
         assertEquals(ingredient, burger.ingredients.get(0));
     }
 
     @Test
-    public void removeIngredientDeletesByIndex() {
+    public void removeIngredientDecreasesListSize() {
+        Burger burger = new Burger();
+        Ingredient ingredient = mock(Ingredient.class);
+        burger.addIngredient(ingredient);
+
+        burger.removeIngredient(0);
+
+        assertEquals(0, burger.ingredients.size(0));
+    }
+
+    @Test
+    public void removeIngredientDeletesCorrectIngredient() {
         Burger burger = new Burger();
         Ingredient first = mock(Ingredient.class);
         Ingredient second = mock(Ingredient.class);
@@ -40,7 +60,6 @@ public class BurgerTest {
 
         burger.removeIngredient(0);
 
-        assertEquals(1, burger.ingredients.size());
         assertEquals(second, burger.ingredients.get(0));
     }
 
@@ -52,7 +71,7 @@ public class BurgerTest {
     }
 
     @Test
-    public void moveIngredientChangesOrder() {
+    public void moveIngredientPutsTargetToNewPosition() {
         Burger burger = new Burger();
         Ingredient sauce = mock(Ingredient.class);
         Ingredient filling = mock(Ingredient.class);
@@ -62,9 +81,20 @@ public class BurgerTest {
         burger.moveIngredient(0, 1);
 
         assertEquals(filling, burger.ingredients.get(0));
-        assertEquals(sauce, burger.ingredients.get(1));
     }
 
+    @Test
+    public void moveIngredientShiftsOtherIngredient() {
+        Burger burger = new Burger();
+        Ingredient sauce = mock(Ingredient.class);
+        Ingredient filling = mock(Ingredient.class);
+        burger.addIngredient(sauce);
+        burger.addIngredient(filling);
+
+        burger.moveIngredient(0, 1);
+
+        assertEquals(sauce, burger.ingredients.get(1));
+    }
     @Test
     public void getReceiptReturnsCorrectReceipt() {
         Burger burger = new Burger();
